@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Luxiana Interactive</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:radial-gradient(circle at bottom,#0a0d2a,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-family:Arial;
+}
+
+.luxiana{
+    position:relative;
+    width:320px;
+    height:320px;
+}
+
+/* BINTANG */
+.star{
+    position:absolute;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.star::after{
+    content:attr(data-name);
+    position:absolute;
+    bottom:120%;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.6);
+    padding:4px 8px;
+    border-radius:6px;
+    font-size:0.7rem;
+    opacity:0;
+    white-space:nowrap;
+    transition:0.3s;
+}
+
+.star:hover::after{
+    opacity:1;
+}
+
+/* LUXA */
+.luxa{
+    width:18px;height:18px;
+    background:violet;
+    box-shadow:0 0 25px violet;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* RING */
+.ring{
+    position:absolute;
+    width:200px;height:200px;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    animation:spin 20s linear infinite;
+}
+@keyframes spin{
+    from{transform:translate(-50%,-50%) rotate(0);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* REXA */
+.rexa{
+    width:12px;height:12px;
+    background:#b983ff;
+    box-shadow:0 0 15px #b983ff;
+    top:0;left:50%;
+    transform:translateX(-50%);
+}
+
+/* SERAPHIS */
+.seraphis{
+    width:14px;height:14px;
+    background:gold;
+    box-shadow:0 0 30px gold;
+    bottom:0;left:50%;
+    transform:translateX(-50%);
+    animation:protect 2s infinite alternate;
+}
+@keyframes protect{
+    from{box-shadow:0 0 15px gold;}
+    to{box-shadow:0 0 40px gold;}
+}
+
+/* BINTANG LUAR */
+.outer{
+    width:6px;height:6px;
+    background:white;
+    box-shadow:0 0 8px white;
+}
+.vinx{top:20px;left:70px;}
+.alyxiana{top:40px;right:60px;}
+.ceru{bottom:40px;left:50px;}
+.solia{bottom:60px;right:70px;}
+.viora{left:10px;top:150px;}
+.fiora{right:10px;top:150px;}
+
+/* GARIS RASI */
+svg{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+line{
+    stroke:rgba(255,255,255,0.3);
+    stroke-width:1;
+}
+</style>
+</head>
+<body>
+
+<div class="luxiana">
+
+    <!-- GARIS -->
+    <svg>
+        <line x1="160" y1="160" x2="160" y2="60"/>
+        <line x1="160" y1="160" x2="160" y2="260"/>
+        <line x1="70" y1="30" x2="160" y2="60"/>
+        <line x1="250" y1="50" x2="160" y2="60"/>
+    </svg>
+
+    <!-- LUXA -->
+    <div class="star luxa" data-name="Luxa"></div>
+
+    <!-- RING -->
+    <div class="ring">
+        <div class="star rexa" data-name="Rexa"></div>
+        <div class="star seraphis" data-name="Seraphis"></div>
+    </div>
+
+    <!-- LUAR -->
+    <div class="star outer vinx" data-name="Vinx"></div>
+    <div class="star outer alyxiana" data-name="Alyxiana"></div>
+    <div class="star outer ceru" data-name="Ceru"></div>
+    <div class="star outer solia" data-name="Solia"></div>
+    <div class="star outer viora" data-name="Viora"></div>
+    <div class="star outer fiora" data-name="Fiora"></div>
+
+</div>
+
+</body>
+</html>
